@@ -1827,11 +1827,25 @@ dynamic domain registration.</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>&lt;mailet match="SentByMailetAny" class="&lt;any-class&gt;"/&gt;</pre>
+<pre>&lt;mailet match="SentByMailet" class="&lt;any-class&gt;"/&gt;</pre>
 </div>
 </div>
 <div class="paragraph">
 <p>This matcher allows you, for instance, to enable/disable routing automatically generated emails out of your server.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sentbywebadmin"><a class="anchor" href="#_sentbywebadmin"></a>SentByWebAdmin</h3>
+<div class="paragraph">
+<p>This matcher matches email sent via the <code>mail-transfer-service</code> endpoint of the WebAdmin API.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>&lt;mailet match="SentByWebAdmin" class="&lt;any-class&gt;"/&gt;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This matcher allows you, for instance, to handle these emails like the SMTP connection was authenticated.</p>
 </div>
 </div>
 <div class="sect2">
