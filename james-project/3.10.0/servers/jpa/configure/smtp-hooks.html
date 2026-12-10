@@ -1228,11 +1228,16 @@ delegatee, who acts as the delegator, nor the delegator can change them with IMA
 <code>forbiddenFrom</code>.</p>
 </div>
 <div class="paragraph">
+<p>JMAP <code>VacationResponse/set</code> refuses the updates of a restricted delegatee: vacation replies are sent as the
+delegator.</p>
+</div>
+<div class="paragraph">
 <p>Note that the <code>Sender</code> field is added to the mail being sent: the copy the client stores, for instance in its <code>Sent</code>
 mailbox, lacks it unless the client sets it.</p>
 </div>
 <div class="paragraph">
-<p>The sample configurations of the servers with mailboxes enable it on the authenticated SMTP servers.</p>
+<p>The sample configurations of the servers with mailboxes enable it on the authenticated SMTP servers. Without it,
+the restriction is not enforced over SMTP: add it to existing configurations upon upgrade.</p>
 </div>
 <div class="paragraph">
 <p>Example configuration:</p>
