@@ -1407,6 +1407,25 @@ Defaults to 128.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_maximum_size_of_the_user_flags_of_a_message"><a class="anchor" href="#_maximum_size_of_the_user_flags_of_a_message"></a>Maximum size of the user flags of a message</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Adding a user flag (IMAP keyword, JMAP keyword) that would leave a message with user flags whose total size
+(sum of their UTF-8 lengths) exceeds this limit, in bytes, is rejected the same way: IMAP answers <code>NO [LIMIT]</code>,
+JMAP answers a <code>tooManyKeywords</code> error. Removing user flags stays possible. This keeps the events describing a single
+message well below the event bus maximum message size. Defaults to 4096.</p>
+</div>
+<div class="paragraph">
+<p>Ex in <code>jvm.properties</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>james.mailbox.max.user.flags.total.size=4096</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_jmap_mdc_configure_value_for_original_ip_header"><a class="anchor" href="#_jmap_mdc_configure_value_for_original_ip_header"></a>JMAP MDC: configure value for original IP header</h2>
 <div class="sectionbody">
 <div class="paragraph">
