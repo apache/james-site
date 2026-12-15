@@ -4,14 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Postgresql James Server &mdash; Kerberos GSSAPI Configuration :: Apache James</title>
-    <meta name="generator" content="Antora 2.3.4">
+    <meta name="generator" content="Antora 3.1.7">
     <link rel="stylesheet" href="../../../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../../../_/css/james-theme.css">
+    <link rel="icon" href="../../../../../favicon.ico" sizes="32x32">
+    <link rel="icon" href="../../../../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../../../../apple-touch-icon.png">
   </head>
   <body class="article">
 <header class="header">
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="https://james.apache.org"><img src="/_/img/james.svg" alt="james logo"> Apache James</a>
+      <a class="navbar-item" href="../../../../../index.html"><img src="../../../../../_/img/james.svg" alt="james logo"> Apache James</a>
       <button class="navbar-burger" data-target="topbar-nav">
         <span></span>
         <span></span>
@@ -20,27 +24,30 @@
     </div>
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">
-        <a class="navbar-item" href="#">Home</a>
+        <a class="navbar-item" href="../../../../../index.html">Home</a>
         <div class="navbar-item has-dropdown is-hoverable">
           <a class="navbar-link" href="#">Products</a>
           <div class="navbar-dropdown">
             <div class="navbar-item"><strong>James server</strong></div>
+            <a class="navbar-item" href="../../../../3.9.0/index.html">Documentation</a>
             <a class="navbar-item" href="https://github.com/apache/james-project">Repository</a>
             <a class="navbar-item" href="https://issues.apache.org/jira/projects/JAMES/issues">Issue Tracker</a>
             <hr class="navbar-divider">
-            <a class="navbar-item" href="https://james.apache.org/mime4j/index.html">Mime4J</a>
-            <a class="navbar-item" href="https://james.apache.org/jsieve/index.html">jSieve</a>
-            <a class="navbar-item" href="https://james.apache.org/jspf/index.html">jSPF</a>
-            <a class="navbar-item" href="https://james.apache.org/jdkim/index.html">jDKIM</a>
+            <a class="navbar-item" href="../../../../../mime4j/0.8.15-SNAPSHOT/index.html">Mime4J</a>
+            <a class="navbar-item" href="../../../../../jsieve/0.9-SNAPSHOT/index.html">jSieve</a>
+            <a class="navbar-item" href="../../../../../jspf/1.0.6-SNAPSHOT/index.html">jSPF</a>
+            <a class="navbar-item" href="../../../../../jdkim/0.6-SNAPSHOT/index.html">jDKIM</a>
+            <!-- HUPA has no antora component, it still lives on the old maven site -->
             <a class="navbar-item" href="https://james.apache.org/hupa/index.html">HUPA</a>
           </div>
         </div>
         <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link" href="#">Community</a>
-          <div class="navbar-dropdown">
-             <!-- Not ideal but dropping the version in the href requires tweaking james-projet docs module first -->
-            <a class="navbar-item" href="/james-project/3.6.0/community/mailing-lists.html">Mailing lists</a>
-            <a class="navbar-item" href="https://gitter.im/apache/james-project"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" class="logo-gitter-sign" data-v-44ebcb1a=""><rect x="15" y="5" width="2" height="10"></rect> <rect x="10" y="5" width="2" height="20"></rect> <rect x="5" y="5" width="2" height="20"></rect> <rect width="2" height="15"></rect></svg> Gitter</a>
+          <a class="navbar-link" href="../../../../../james-site/latest/community.html">Community</a>
+          <div class="navbar-dropdown is-right">
+            <a class="navbar-item" href="../../../../../james-site/latest/community.html">Join the community</a>
+            <a class="navbar-item" href="../../../../../james-site/latest/mailing-lists.html">Mailing lists</a>
+            <a class="navbar-item" href="../../../../../james-site/latest/contributing.html">Contributing</a>
+            <a class="navbar-item" href="https://gitter.im/apache/james-project"><span class="icon"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" class="logo-gitter-sign" data-v-44ebcb1a=""><rect x="15" y="5" width="2" height="10"></rect> <rect x="10" y="5" width="2" height="20"></rect> <rect x="5" y="5" width="2" height="20"></rect> <rect width="2" height="15"></rect></svg></span> Gitter</a>
             <a class="navbar-item" href="https://twitter.com/ApacheJames">
               <span class="icon">
                 <svg aria-hidden="true" data-icon="twitter" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -48,7 +55,7 @@
                 </svg>
               </span> Twitter
             </a>            
-            <a class="navbar-item" href="#">  <svg class="octicon octicon-mark-github v-align-middle" viewBox="0 0 16 16" version="1.1" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg> Github</a>
+            <a class="navbar-item" href="https://github.com/apache/james-project"><span class="icon"><svg class="octicon octicon-mark-github v-align-middle" viewBox="0 0 16 16" version="1.1" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></span> Github</a>
           </div>
         </div>
 <!--        <div class="navbar-item">
@@ -977,11 +984,60 @@
     <span class="version">3.10.0 SNAPSHOT</span>
   </div>
   <ul class="components">
-    <li class="component is-current">
-      <div class="title"><a href="../../../index.html">Apache James Server</a></div>
+    <li class="component">
+      <div class="title"><a href="../../../../../jdkim/0.6-SNAPSHOT/index.html">Apache James JDKIM</a></div>
       <ul class="versions">
-        <li class="version is-current is-latest">
+        <li class="version is-latest">
+          <a href="../../../../../jdkim/0.6-SNAPSHOT/index.html">0.6-SNAPSHOT</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../jsieve/0.9-SNAPSHOT/index.html">Apache James jSieve</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../jsieve/0.9-SNAPSHOT/index.html">0.9-SNAPSHOT</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../jspf/1.0.6-SNAPSHOT/index.html">Apache James jSPF</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../jspf/1.0.6-SNAPSHOT/index.html">1.0.6-SNAPSHOT</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../mime4j/0.8.15-SNAPSHOT/index.html">Apache James Mime4j</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../mime4j/0.8.15-SNAPSHOT/index.html">0.8.15-SNAPSHOT</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component is-current">
+      <div class="title"><a href="../../../../3.9.0/index.html">Apache James Server</a></div>
+      <ul class="versions">
+        <li class="version is-current">
           <a href="../../../index.html">3.10.0 SNAPSHOT</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../../3.9.0/index.html">3.9.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../../3.8.2/index.html">3.8.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../../3.7.5/index.html">3.7.5</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <div class="title"><a href="../../../../../james-site/latest/homepage.html">Apache James Site</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../../../james-site/latest/homepage.html">latest</a>
         </li>
       </ul>
     </li>
@@ -1004,6 +1060,15 @@
     <li><a href="kerberos.html">Kerberos GSSAPI Configuration</a></li>
   </ul>
 </nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.10.0 SNAPSHOT</button>
+  <div class="version-menu">
+    <a class="version is-current" href="kerberos.html">3.10.0 SNAPSHOT</a>
+    <a class="version is-missing" href="../../../../3.9.0/index.html">3.9.0</a>
+    <a class="version is-missing" href="../../../../3.8.2/index.html">3.8.2</a>
+    <a class="version is-missing" href="../../../../3.7.5/index.html">3.7.5</a>
+  </div>
+</div>
 <div class="edit-this-page"><a href="https://github.com/apache/james-project/blob/master/docs/modules/servers/pages/postgres/configure/kerberos.adoc">Edit this Page</a></div>
 </div>
   <div class="content">
@@ -1121,6 +1186,17 @@ An explicit <code>auth.saslMechanisms</code> value replaces the protocol default
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>realmMapping</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Optional. Maps Kerberos realms onto mail domains, see <a href="#_identity_mapping">Identity Mapping</a>. Absent, the mail domain is the Kerberos realm.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ldapNormalizedPrincipalAttribute</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional. LDAP attribute holding the Kerberos name of each user without its realm, such as <code>uid</code>: principals of the
+realm of <code>principal</code> are then resolved through the LDAP users repository instead of the realm mapping, see
+<a href="#_directory_lookup">Directory Lookup</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ldapPrincipalAttribute</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional. LDAP attribute holding the full Kerberos principal of each user, such as <code>krbPrincipalName</code>: principals are
+then resolved through the LDAP users repository instead of the realm mapping, see <a href="#_directory_lookup">Directory Lookup</a>.</p></td>
+</tr>
 </tbody>
 </table>
 <div class="paragraph">
@@ -1183,6 +1259,87 @@ account, notably for IMAP mailbox access.</p>
 mapping as well, and any other value is read as a James username.
 James then applies its normal authorization rules to the result.</p>
 </div>
+<div class="sect2">
+<h3 id="_directory_lookup"><a class="anchor" href="#_directory_lookup"></a>Directory Lookup</h3>
+<div class="paragraph">
+<p>When the users repository is LDAP, the directory can tell which user a principal belongs to. This fits deployments
+where some principals do not match the mail address of their mailbox, for example <code>martin.dupont@KRB.EXAMPLE.COM</code> whose
+mailbox is <code>martin.dupont@other.example.com</code>.</p>
+</div>
+<div class="paragraph">
+<p>Most directories hold the Kerberos name of their users without its realm, usually as <code>uid</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;gssapi&gt;
+    &lt;serviceName&gt;imap&lt;/serviceName&gt;
+    &lt;serverName&gt;mail.example.com&lt;/serverName&gt;
+    &lt;principal&gt;imap/mail.example.com@KRB.EXAMPLE.COM&lt;/principal&gt;
+    &lt;keyTab&gt;/run/secrets/james/imap.keytab&lt;/keyTab&gt;
+    &lt;ldapNormalizedPrincipalAttribute&gt;uid&lt;/ldapNormalizedPrincipalAttribute&gt;
+&lt;/gssapi&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>James drops the realm and searches the entry whose <code>uid</code> equals the name: <code>martin.dupont@KRB.EXAMPLE.COM</code> is looked up
+as <code>uid=martin.dupont</code>. A name is only unique within its realm, so only principals of the realm of <code>principal</code>, here
+<code>KRB.EXAMPLE.COM</code>, are accepted: with a cross-realm trust, <code>martin.dupont@OTHER.REALM</code> is rejected rather than logged in
+as the <code>martin.dupont</code> of <code>KRB.EXAMPLE.COM</code>. Principals of several components, such as
+<code>martin.dupont/admin@KRB.EXAMPLE.COM</code>, are rejected as well, as they are other principals than <code>martin.dupont</code>.
+The entries the search reaches must therefore be accounts of that realm: when the directory also holds users of other
+realms, restrict the <code>userBase</code> or the <code>filter</code> of <code>usersrepository.xml</code> to the users of the service realm, or use
+<code>ldapPrincipalAttribute</code> instead.</p>
+</div>
+<div class="paragraph">
+<p>Directories that hold the full principal of their users, for example as the <code>krbPrincipalName</code> of a Kerberos server
+storing its data in LDAP, can match it as a whole instead. This also serves users of several realms:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;gssapi&gt;
+    &lt;serviceName&gt;imap&lt;/serviceName&gt;
+    &lt;serverName&gt;mail.example.com&lt;/serverName&gt;
+    &lt;principal&gt;imap/mail.example.com@KRB.EXAMPLE.COM&lt;/principal&gt;
+    &lt;keyTab&gt;/run/secrets/james/imap.keytab&lt;/keyTab&gt;
+    &lt;ldapPrincipalAttribute&gt;krbPrincipalName&lt;/ldapPrincipalAttribute&gt;
+&lt;/gssapi&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>James searches the entry whose <code>krbPrincipalName</code> equals the full canonical principal, e.g. <code>alice@EXAMPLE.COM</code>. As the
+realm is part of the value, a principal of one realm never matches the entry of a user of the same name in another
+realm.</p>
+</div>
+<div class="paragraph">
+<p>In both cases James authenticates as the James username of the entry found. The search reuses the LDAP connection and
+rules of <code>usersrepository.xml</code>, like a password login:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the entry has the <code>userObjectClass</code>, matches the <code>filter</code>, sits under the <code>userBase</code> (or the per domain base DN of
+its own username&#8217;s domain, not the <code>userListBase</code>) and passes the group <code>restriction</code>;</p>
+</li>
+<li>
+<p>the username is read from <code>usernameAttribute</code>, else from <code>userIdAttribute</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Configure the attribute by the name the directory returns for it (<code>krbPrincipalName</code>, not an alias), and let the LDAP
+bind account read it: the value it returns is compared exactly, as Kerberos names are case sensitive. Since client
+principals are lower case (see <a href="#_identity_mapping">Identity Mapping</a>), so must be the values of the attribute: an entry holding
+<code>uid: Martin.Dupont</code> does not match. No entry, several entries matching the value (with a case-insensitive attribute
+such as <code>uid</code>, entries holding case variants of it match too), or an entry failing the rules above reject the
+authentication. A directory that cannot be searched completely fails it as a server error. Set the LDAP
+<code>connectionTimeout</code> and <code>readTimeout</code> of <code>usersrepository.xml</code>, as the lookup is part of each GSSAPI authentication.</p>
+</div>
+<div class="paragraph">
+<p><code>realmMapping</code>, <code>ldapNormalizedPrincipalAttribute</code> and <code>ldapPrincipalAttribute</code> each resolve principals their own way:
+James refuses to start when more than one is configured. Both LDAP attributes require the LDAP users repository: James
+refuses to start otherwise.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1200,8 +1357,21 @@ Keeping <code>auth.requireSSL</code> set to <code>true</code> is recommended.</p
 </main>
 </div>
 <footer class="footer">
-  <p>This page was built using the Antora default UI.</p>
-  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+  <img src="../../../../../_/img/feather-small.png" alt="Apache Software Foundation feather"
+       width="31" height="48" style="float: left; margin: 0 1rem 0.5rem 0;">
+  <p class="asf-menu">
+    <a href="https://www.apache.org/">ASF</a> &middot;
+    <a href="https://www.apache.org/foundation/getinvolved.html">Get Involved</a> &middot;
+    <a href="https://www.apache.org/foundation/faq.html">FAQ</a> &middot;
+    <a href="https://www.apache.org/licenses/">License</a> &middot;
+    <a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a> &middot;
+    <a href="https://www.apache.org/foundation/thanks.html">Thanks</a> &middot;
+    <a href="https://www.apache.org/security/">Security</a>
+  </p>
+  <p>&copy; 2006-2026 The Apache Software Foundation under the terms of the
+    <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+    Apache, the Apache feather logo, Apache James, James, and the Apache James logo,
+    are either registered trademarks or trademarks of The Apache Software Foundation.</p>
 </footer>
 <script id="site-script" src="../../../../../_/js/site.js" data-ui-root-path="../../../../../_"></script>
 <script async src="../../../../../_/js/vendor/highlight.js"></script>
