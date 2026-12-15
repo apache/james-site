@@ -24,9 +24,97 @@
 </description>
     <link>http://james.apache.org/</link>
     <atom:link href="http://james.apache.org/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Tue, 08 Dec 2026 22:44:14 +0100</pubDate>
-    <lastBuildDate>Tue, 08 Dec 2026 22:44:14 +0100</lastBuildDate>
+    <pubDate>Tue, 15 Dec 2026 12:27:30 +0100</pubDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:27:30 +0100</lastBuildDate>
     <generator>Jekyll v4.4.1</generator>
+    
+      <item>
+        <title>Apache James JSieve 0.9</title>
+        <description>&lt;p&gt;The Apache James developers are pleased to announce the 0.9 release of the JSieve library.&lt;/p&gt;
+
+&lt;p&gt;Early adopters can &lt;a href=&quot;https://james.apache.org/download.cgi#Apache_JSieve&quot;&gt;download it&lt;/a&gt;, any issue can be reported on our issue &lt;a href=&quot;https://issues.apache.org/jira/projects/JSIEVE/issues&quot;&gt;tracker&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;Highlights of this release:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;JDK 11 is now the build target. Dependencies are upgraded, including MIME4J 0.8.16.&lt;/li&gt;
+  &lt;li&gt;Hardening of script evaluation: a configurable comparison budget bounds the work done by a single evaluation, the number
+ of redirects per evaluation is limited (32 by default), and deeply nested scripts, lexical errors or NUL characters are
+ rejected at parse time.&lt;/li&gt;
+  &lt;li&gt;Improved RFC 5228 compliance: commands, tests and arguments are validated when the script is parsed (unknown or
+ duplicated tags, misplaced &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;elsif&lt;/code&gt;/&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;else&lt;/code&gt;, extensions or comparators used without their &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;require&lt;/code&gt;…), and string
+ escapes and multi-line literals follow the specification.&lt;/li&gt;
+  &lt;li&gt;Numerous fixes in the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;address&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;envelope&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;header&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;body&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;vacation&lt;/code&gt; implementations, as well as in address
+ list parsing.&lt;/li&gt;
+  &lt;li&gt;Better performance: the executable tree is built once, and header values are decoded once per evaluation.&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;MailAdapter&lt;/code&gt; gains new default methods, so existing adapters keep compiling.&lt;/li&gt;
+  &lt;li&gt;The documentation is migrated to Antora.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The full list of changes is available in the &lt;a href=&quot;https://github.com/apache/james-jsieve/blob/master/RELEASE_NOTES.txt&quot;&gt;release notes&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;The Apache James PMC would like to thanks all contributors who made this release possible!&lt;/p&gt;
+
+</description>
+        <pubDate>Wed, 09 Dec 2026 15:30:00 +0100</pubDate>
+        <link>http://james.apache.org/james/update/2026/12/09/jsieve-0.9.html</link>
+        <guid isPermaLink="true">http://james.apache.org/james/update/2026/12/09/jsieve-0.9.html</guid>
+        
+        
+        <category>james</category>
+        
+        <category>update</category>
+        
+      </item>
+    
+      <item>
+        <title>Apache James jDKIM 0.6</title>
+        <description>&lt;p&gt;The Apache James developers are pleased to announce the 0.6 release of the jDKIM library.&lt;/p&gt;
+
+&lt;p&gt;jDKIM is a DKIM implementation library written in Java. It provides both verification and signing.&lt;/p&gt;
+
+&lt;p&gt;Early adopters can &lt;a href=&quot;https://james.apache.org/download.cgi#Apache_jDKIM&quot;&gt;download it&lt;/a&gt;, any issue can be reported on our issue &lt;a href=&quot;https://issues.apache.org/jira/projects/JDKIM/issues&quot;&gt;tracker&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;This release focuses on hardening and on conformance with RFC 6376, RFC 8301 and RFC 8616, with stricter verification.&lt;/p&gt;
+
+&lt;p&gt;Highlights of this release:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Java 11 is now the minimum runtime. Default parsing relies on MIME4J 0.8.16, and commons-codec is no longer a dependency.&lt;/li&gt;
+  &lt;li&gt;A new &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;VerifierOptions&lt;/code&gt; builder lets integrators tune verification: clock drift tolerance, maximum number of signatures,
+ RSA key size bounds, rsa-sha1 acceptance, policies for unsigned duplicate header fields and for body content past &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;l=&lt;/code&gt;,
+ and a custom DNS resolver. Each option has a system property default.&lt;/li&gt;
+  &lt;li&gt;Hardening against malformed and adversarial input: stricter tag parsing following the RFC 6376 grammar, bounded resource
+ usage, canonicalization fixes, and signatures checked locally before any DNS lookup.&lt;/li&gt;
+  &lt;li&gt;Performance improvements in header capture, canonicalization and tag-value parsing.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Please read the behaviour changes before upgrading, notably:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;rsa-sha1 signatures are refused by default, as required by RFC 8301.&lt;/li&gt;
+  &lt;li&gt;RSA keys smaller than 1024 bits or larger than 8192 bits are rejected.&lt;/li&gt;
+  &lt;li&gt;Permanent key and record errors are reported as &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;permerror&lt;/code&gt; instead of &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;fail&lt;/code&gt;.&lt;/li&gt;
+  &lt;li&gt;Messages carrying an extra unsigned &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;From:&lt;/code&gt; field are rejected by default (RFC 6376 section 8.15).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The API remains source compatible with 0.5.&lt;/p&gt;
+
+&lt;p&gt;The full list of changes is available in the &lt;a href=&quot;https://github.com/apache/james-jdkim/blob/master/RELEASE_NOTES.adoc#release-06&quot;&gt;release notes&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;The Apache James PMC would like to thanks all contributors who made this release possible!&lt;/p&gt;
+
+</description>
+        <pubDate>Wed, 09 Dec 2026 15:00:00 +0100</pubDate>
+        <link>http://james.apache.org/james/update/2026/12/09/jdkim-0.6.html</link>
+        <guid isPermaLink="true">http://james.apache.org/james/update/2026/12/09/jdkim-0.6.html</guid>
+        
+        
+        <category>james</category>
+        
+        <category>update</category>
+        
+      </item>
     
       <item>
         <title>Apache James JSPF 1.0.6</title>
@@ -296,50 +384,6 @@ both verification and signing.&lt;/p&gt;
         <pubDate>Wed, 21 May 2025 11:43:22 +0200</pubDate>
         <link>http://james.apache.org/james/update/2025/05/21/jdKim0.5.html</link>
         <guid isPermaLink="true">http://james.apache.org/james/update/2025/05/21/jdKim0.5.html</guid>
-        
-        
-        <category>james</category>
-        
-        <category>update</category>
-        
-      </item>
-    
-      <item>
-        <title>Apache James jDKIM 0.4</title>
-        <description>&lt;p&gt;The Apache James Project is happy to announce
-the release of version 0.4 of the Apache James jDKIM library.&lt;/p&gt;
-
-&lt;p&gt;jDKIM is a DKIM implementation library written in Java. It provides
-both verification and signing.&lt;/p&gt;
-
-&lt;p&gt;This release updates DNS Java to a non-vulnerable version.&lt;/p&gt;
-
-</description>
-        <pubDate>Tue, 04 Mar 2025 10:43:22 +0100</pubDate>
-        <link>http://james.apache.org/james/update/2025/03/04/jdKim0.4.html</link>
-        <guid isPermaLink="true">http://james.apache.org/james/update/2025/03/04/jdKim0.4.html</guid>
-        
-        
-        <category>james</category>
-        
-        <category>update</category>
-        
-      </item>
-    
-      <item>
-        <title>Apache James JSPF 1.0.5</title>
-        <description>&lt;p&gt;The Apache James developers are pleased to announce the 1.0.5 release of the JSPF library.&lt;/p&gt;
-
-&lt;p&gt;Early adopters can &lt;a href=&quot;https://james.apache.org/download.cgi#Apache_jSPF&quot;&gt;download it&lt;/a&gt;, any issue can be reported on our issue &lt;a href=&quot;https://issues.apache.org/jira/projects/JSPF/issues&quot;&gt;tracker&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;This release fixes the DSNJava asynchronous resolver that was improperly handling errors asynchronously.&lt;/p&gt;
-
-&lt;p&gt;The Apache James PMC would like to thanks all contributors who made this release possible!&lt;/p&gt;
-
-</description>
-        <pubDate>Mon, 03 Mar 2025 09:44:00 +0100</pubDate>
-        <link>http://james.apache.org/james/update/2025/03/03/jspf-1.0.5.html</link>
-        <guid isPermaLink="true">http://james.apache.org/james/update/2025/03/03/jspf-1.0.5.html</guid>
         
         
         <category>james</category>
