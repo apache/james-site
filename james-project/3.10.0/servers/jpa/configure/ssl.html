@@ -1138,7 +1138,7 @@ It has the following child elements:</p>
 <div class="ulist">
 <ul>
 <li>
-<p><code>clientAuth.truststore</code>: An optional path to the truststore for verifying client certificates. The truststore can contain client certificates directly or CAs that issued client certificates. If not configured, the library&#8217;s default is used.</p>
+<p><code>clientAuth.truststore</code>: The path to the truststore for verifying client certificates. The truststore can contain client certificates directly or CAs that issued client certificates. It is mandatory: James refuses to start when <code>clientAuth</code> is configured without a truststore, as the JVM default truststore would accept any client certificate issued by a public CA. This unsafe behaviour can be restored with the <code>-Djames.tls.clientauth.jvm.truststore.allow=true</code> JVM property.</p>
 </li>
 <li>
 <p><code>clientAuth.truststoreType</code>: The type of the keystore. It is optional and defaults to <code>JKS</code>.</p>
@@ -1296,6 +1296,34 @@ the port <strong>must only be exposed</strong> to the local SMTP server that use
   &lt;secret&gt;yoursecret&lt;/secret&gt;
 &lt;/tls&gt;</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>The following private key formats are supported:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>PKCS#8 (<code>BEGIN PRIVATE KEY</code>): RSA, EC and EdDSA keys</p>
+</li>
+<li>
+<p>Encrypted PKCS#8 (<code>BEGIN ENCRYPTED PRIVATE KEY</code>)</p>
+</li>
+<li>
+<p>PKCS#1 RSA keys (<code>BEGIN RSA PRIVATE KEY</code>)</p>
+</li>
+<li>
+<p>SEC1 EC keys (<code>BEGIN EC PRIVATE KEY</code>), optionally preceded by an <code>EC PARAMETERS</code> block</p>
+</li>
+<li>
+<p>Legacy OpenSSL encryption of PKCS#1 and SEC1 keys (<code>Proc-Type: 4,ENCRYPTED</code> header)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>secret</code> is only needed for encrypted keys, and is ignored for unencrypted ones.</p>
+</div>
+<div class="paragraph">
+<p>The certificates file can hold the whole chain, server certificate first. Text outside of the PEM blocks is ignored.</p>
 </div>
 </div>
 <div class="sect2">
