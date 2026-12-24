@@ -2565,6 +2565,11 @@ migrates user&#8217;s mailbox subscriptions.</p>
 <li>
 <p><code>QuotaUsernameChangeTaskStep</code>: migrates quotas user from old user to new user.</p>
 </li>
+<li>
+<p><code>SieveUsernameChangeTaskStep</code>: migrates Sieve scripts, the active script and the Sieve quota from old user to new user. If
+the new user already has another script with the same name, the migrated script gets a numeric suffix (e.g. <code>script-1</code>).
+The active script and the quota of the old user, if any, replace the ones of the new user.</p>
+</li>
 </ul>
 </div>
 <div class="paragraph">
@@ -2663,6 +2668,9 @@ migrates user&#8217;s mailbox subscriptions.</p>
 </li>
 <li>
 <p><code>VacationUserDeletionTaskStep</code>: deletes vacations registered for this user.</p>
+</li>
+<li>
+<p><code>SieveUserDeletionTaskStep</code>: deletes Sieve scripts and the Sieve quota of this user.</p>
 </li>
 </ul>
 </div>
