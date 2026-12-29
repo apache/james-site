@@ -1124,6 +1124,21 @@ It is an optional string.
 If not configured, a greeting is constructed from the server <code>helloName</code>.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reverseDns.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to resolve the host name of the clients (reverse DNS).
+It is an optional boolean that defaults to <code>true</code>.</p>
+<p class="tableblock">The name is resolved in the background upon connection, using the DNS servers of <code>dnsservice.xml</code>, and is only retained if it resolves back to the IP address of the client.
+It is written in the <code>Received</code> header, where antispam software such as SpamAssassin reads it, and is the remote host of the mail in the mailet container.</p>
+<p class="tableblock">The <code>Received</code> header holds <code>unknown</code>, and the remote host is the IP address, when the client has no such name, when the name is not known by the time the message is received, when too many resolutions are already under way, or when this is set to <code>false</code>.
+Note that antispam software commonly penalizes <code>unknown</code> clients.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reverseDns.timeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time after which the resolution of the host name of a client is given up.
+It is an optional duration that defaults to <code>2s</code>. If no unit is given, the value is in seconds.
+It has no effect on other DNS resolutions, such as the MX lookups of the remote delivery.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>addressBracketsEnforcement</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enforces that addresses in the MAIL and RCPT commands are enclosed in <code>&lt;</code> and <code>&gt;</code> as required by RFC 5321.
 It is an optional boolean which defaults to <code>true</code>.</p></td>
@@ -1438,6 +1453,10 @@ If no unit is given, the value is interpreted as kibibytes.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sets the greeting which the server sends when a client connects.
 It is an optional string.
 If not configured, a greeting is constructed from the server <code>helloName</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reverseDns.enabled</code>, <code>reverseDns.timeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configures the resolution of the host name of the clients, see the same entries of <code>smtpserver</code>, documented above.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>handlerchain</code></p></td>
