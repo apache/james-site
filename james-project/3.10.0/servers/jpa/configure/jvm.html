@@ -1272,6 +1272,27 @@ during James startup.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_limit_the_number_of_attachments_of_a_message"><a class="anchor" href="#_limit_the_number_of_attachments_of_a_message"></a>Limit the number of attachments of a message</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The property <code>james.mailbox.message.max.attachments</code> bounds the number of attachments extracted from a message, each of
+them being stored and indexed on its own. The next ones are kept in the message, which is stored as a whole, but are
+neither listed as attachments nor searchable.</p>
+</div>
+<div class="paragraph">
+<p>Optional. Integer. Default to 256.</p>
+</div>
+<div class="paragraph">
+<p>Ex in <code>jvm.properties</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>james.mailbox.message.max.attachments=256</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_drop_imap_recent_handling"><a class="anchor" href="#_drop_imap_recent_handling"></a>Drop IMAP Recent handling</h2>
 <div class="sectionbody">
 <div class="paragraph">

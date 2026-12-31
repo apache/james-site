@@ -1244,6 +1244,15 @@ registered at all - no group registration is created on the JMAP event bus - and
 WebSocket nor EventSource, which do not rely on push subscriptions.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">webpush.maxTimeoutSeconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional integer. Defaults to 10. Seconds a push service has to answer a Web Push request.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">webpush.max.subscriptions.per.user</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional positive integer. Defaults to 32. Push subscriptions a user can have, the expired ones excluded. Creations
+beyond it are rejected with <code>overQuota</code>. Concurrent creations can slightly exceed it.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">webpush.prevent.server.side.request.forgery</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Optional boolean. Prevent server side request forgery by preventing calls to the private network ranges. Defaults to true, can be disabled for testing.</p></td>
 </tr>

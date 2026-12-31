@@ -3050,6 +3050,19 @@ or storing to mail attributes.</p>
 <div class="paragraph">
 <p>At least one of pattern, notpattern and mimeType is required.</p>
 </div>
+<div class="paragraph">
+<p>A part matches the patterns when any of its file names does: the one of its <code>Content-Disposition</code> or the one of its
+<code>Content-Type</code>.</p>
+</div>
+<div class="paragraph">
+<p>The body of a message that is not a multipart can be removed too: it is then emptied. With <code>all</code>, it is when it has an
+attachment disposition or is neither plain text nor HTML (this includes S/MIME messages and bare invitations). With
+<code>matched</code>, it is when it matches; a plain text or HTML body needs a file name or an attachment disposition for that.
+<code>matched</code> also removes the matching attachments of the attached messages.</p>
+</div>
+<div class="paragraph">
+<p>When attachments have to be removed, processing the mail fails if a matching one can not be saved.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_splitmail"><a class="anchor" href="#_splitmail"></a>SplitMail</h3>
